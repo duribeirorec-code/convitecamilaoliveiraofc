@@ -6,6 +6,16 @@
 <title>Convite de aniversário</title>
 <meta name="claude:search" content="Convite digital de aniversário em azul royal e dourado. Abre como um envelope rendado com selo de cera que se parte; mostra save the date com estrelinhas acesas, data, local, contagem regressiva, confirmação de presença por pessoa e um passe de entrada com QR Code individual que vale uma entrada. Inclui modo portaria para validar os QR Codes e um painel com o resumo de quem confirmou.">
 <meta name="theme-color" content="#1a358c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aniversário da Camila">
+<meta property="og:title" content="Um convite especial para você ✨">
+<meta property="og:description" content="Aniversário de Camila Oliveira · 10 de janeiro, 12h30 · Macallo Recepções, Sete Lagoas. Toque para abrir seu convite.">
+<meta property="og:image" content="https://duribeirorec-code.github.io/convitecamilaoliveiraofc/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://duribeirorec-code.github.io/convitecamilaoliveiraofc/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Aniversário de Camila Oliveira · 10 de janeiro, 12h30 · Macallo Recepções, Sete Lagoas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
@@ -2903,7 +2913,7 @@ function renderPainel(){
     const vao=sts.filter(s=>s==='ok').length,dentro=c.ps.filter(entrou).length;
     const resumo=!PD?`${c.ps.length} ${c.ps.length>1?'pessoas':'pessoa'}`:rs.length?`${vao} de ${c.ps.length} ${vao===1?'vai':'vão'} · respondeu ${quando(ult)}`:'Aguardando resposta';
     const resumo2=dentro?` · ${dentro} ${dentro>1?'entraram':'entrou'}`:'';
-    const txt=`Olá, ${c.n}! ${CFG.nome} preparou um convite especial para ${c.ps.length>1?'vocês':'você'}. Abra aqui: ${linkC(c)}`;
+    const txt=`Olá, ${c.n}! ✨\n\nA ${CFG.nome} preparou um convite especial para ${c.ps.length>1?'vocês':'você'}: o aniversário dela, dia ${D} de ${MESES[M-1]}, às ${horaTxt}.\n\nToque no link para abrir o convite e confirmar presença 👇\n${linkC(c)}`;
     return `<li><div class="nm"><b>${esc(c.n)}${ehTeste(c)?' <span class="chip">Teste</span>':''}</b><div class="ch">${c.ps.map((p,i)=>`<span class="s-${entrou(p)?'in':sts[i]}" title="${entrou(p)?'Já entrou':{ok:'Vai',no:'Não vai',pend:'Sem resposta'}[sts[i]]}">${esc(p.n)}</span>`).join('')}</div>${msg?`<q>${esc(msg)}</q>`:''}<small>${resumo}${resumo2}</small></div>
     <div class="bt"><button data-l="${esc(linkC(c))}">Copiar link</button><a href="${esc(linkC(c))}" target="_blank" rel="noopener">Ver</a><a class="wa" href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">WhatsApp</a></div></li>`;
   }).join('')||'<li>Nenhum convite encontrado.</li>';
